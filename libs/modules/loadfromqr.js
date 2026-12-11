@@ -262,9 +262,9 @@ ModuleLoadFromQR.instascanng={
 	        navigator.mediaDevices.enumerateDevices().then(function(devices) {
 	        	var deviceIds = [];
 	            devices.forEach(function(device) { if (device.kind === 'videoinput') deviceIds.push(device.deviceId) });
-	            if (scanner.firefox	&& (deviceIds.length==0) && !scanner.firefoxOk) {
+	            if (scanner.firefox && !scanner.firefoxOk) {
 		      		scanner.firefoxOk=true;
-		      		navigator.mediaDevices.getUserMedia({video:true,audio:true}).then(function(){
+		      		navigator.mediaDevices.getUserMedia({video:true,audio:false}).then(function(){
 		      			self.waitForCameras(scanner,abort,callback);
 		      		}).catch(function(){abort()});
 	            }
